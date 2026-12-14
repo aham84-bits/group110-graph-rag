@@ -37,6 +37,8 @@ for name in [
     "ingest.py",
     "rag.py",
     "verify.py",
+    "HANDOVER.md",
+    "handover.py",
     "app.py",
 ]:
     notes = {
@@ -48,6 +50,8 @@ for name in [
         "ingest.py": "Read the pages and keep the source of each passage",
         "rag.py": "Find evidence and decide when to quote it directly",
         "verify.py": "Check the passages and try six questions",
+        "HANDOVER.md": "How to match each passage to its original page",
+        "handover.py": "Package the graph inputs",
         "app.py": "Save the web interface for local use",
     }
     cell("### " + notes[name] + "\n`" + name + "`", True)
@@ -69,6 +73,15 @@ for item in checks:
     print('Source', ', '.join(item['context_ids']) or 'No passage selected', end=chr(10)*2)
 assert len(checks)==6 and '13 May 2022' in checks[0]['answer']
 print('Graph input folder',root/'output')""")
+cell("## What did the search miss?\nCompare the answer about Brazil with page 35 of UNCTAD’s 2024 maritime review. The report names Egypt. A general statement about African countries can score highly without identifying the importer. This is a useful case for testing the graph.\n\nThe next cell packages the exact passages used here. Save the ZIP before closing Colab so both systems use the same evidence.",True)
+cell("""run(py,'handover.py')
+archive = root / 'Member2.zip'
+try:
+    from google.colab import files
+except ImportError:
+    print(archive)
+else:
+    files.download(str(archive))""")
 Path("Group110.ipynb").write_text(
     json.dumps(
         dict(

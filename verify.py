@@ -18,6 +18,11 @@ for (d, p), s in pages.items():
     if rows:
         assert rows[0]["start"] == 0 and rows[-1]["end"] == len(s)
         assert all(a["end"] >= b["start"] for a, b in zip(rows, rows[1:]))
+spans = json.loads((base / "sentences.json").read_text())
+vectors = np.load(base / "sentences.npy", mmap_mode="r")
+assert vectors.shape == (len(spans), 384)
+assert all(0 <= i < len(chunks) and sentence in chunks[i]["text"] for sentence, i in spans)
+print(f"{len(docs)} documents, {len(chunks)} passages, {len(spans)} sentence vectors")
 cases = [
     (
         "When did India introduce an export prohibition on wheat and meslin?",

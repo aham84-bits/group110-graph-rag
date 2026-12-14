@@ -2,10 +2,9 @@
 
 India lifted its ban on broken rice in March 2025. The same sentence in the OECD report gives the date the ban began in 2022. Can a search system tell which date answers the question?
 
-This project uses rice and wheat trade reports from 2022 to 2025 to test where vector search works and where it loses context. Each answer links back to a passage so the reader can check the wording.
+This project uses rice and wheat trade reports from 2022 to 2025 to test where vector search works and where it loses context. The app shows the source page alongside each answer.
 
-
-Open Group110.ipynb in Google Colab and run all cells on CPU. The standalone notebook embeds the Python source and downloads publisher PDFs and checksum-verified models. It requires no Drive mount or API keys.
+[Open the notebook in Colab](https://colab.research.google.com/github/aham84-bits/group110-graph-rag/blob/main/Group110.ipynb) and run all cells on CPU. The standalone notebook embeds the Python source and downloads publisher PDFs and checksum-verified models. It requires no Drive mount or API keys.
 
 ## Local run
 
@@ -30,3 +29,14 @@ Twenty files come from ten publications. Fifteen are attributed page extracts. P
 MiniLM embeds overlapping chunks and sentences. FAISS finds chunk neighbors. A sentence search selects evidence for FLAN-T5 Small. The system may abstain even with relevant evidence, particularly for cross-document questions. The six development queries check behavior, not held-out accuracy. Manually verify table values and policy dates.
 
 Models from https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2 and https://huggingface.co/Xenova/flan-t5-small are downloaded at runtime.
+
+
+## What the local run showed
+
+The 20 files produced 373 passages. Four of the five questions about grain trade returned the expected date or name. The system declined to answer the unrelated tennis question. The remaining case is useful for testing the graph.
+
+We asked which country turned to Brazil for grain after disruptions in the Black Sea. The closest sentence mentioned African countries in general. Its similarity score was 0.61, below the 0.65 cutoff. The answer appears on [page 35 of UNCTAD’s 2024 report](https://unctad.org/system/files/official-document/rmt2024_en.pdf#page=35), which names Egypt. A graph search could follow the link between the disruption and the change in suppliers.
+
+## Passing the data to Member 2
+
+Run the last notebook cell to create `Member2.zip`. Download it before the runtime closes. For a local run, use `python handover.py` after verification. Both routes package the same files. Share the ZIP with the team separately and keep the public repository limited to code and documentation.
